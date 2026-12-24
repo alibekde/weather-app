@@ -28,12 +28,12 @@ const city = ref('')
 const weather = ref({})
 const error = ref('')
 
-const API_KEY = 'c4653b93f4549b3106f08ecfd2477d7a'
+const API_KEY = import.meta.env.VITE_WEATHER_API_KEY
 
 const getWeather = async (query) => {
   try {
     const res = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${query}&units=metric&lang=uz&appid=${API_KEY}`
+      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(query)}&units=metric&lang=uz&appid=${API_KEY}`
     )
     if (!res.ok) throw new Error('Shahar topilmadi')
     const data = await res.json()
